@@ -1,0 +1,6 @@
+design,series,epoch_cycles,trials,control_pass,detected,bounded,availability_pct,contained,expired,exact,mean_width,mean_latency,protected,false_positives,sdc,errors
+A,D_E_available_subset,,5580,5580,5580,0,,0,0,0,,4.933333,5580,0,0,0
+B,D_E_available_subset,,5580,5580,5580,5580,100.0,5580,0,0,16.222222,4.933333,5580,0,0,0
+C,D_E_available_subset,,5580,5580,5580,5580,100.0,5580,0,0,5.933333,4.933333,5580,0,0,0
+D,D_E_available_subset,8,5580,5580,5580,5580,100.0,5580,0,0,9.222222,4.933333,5580,0,0,0
+E,D_E_available_subset,8,5580,5580,5580,5580,100.0,5580,0,0,9.222222,4.933333,5580,0,0,0

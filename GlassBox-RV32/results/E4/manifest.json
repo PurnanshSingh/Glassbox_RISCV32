@@ -1,0 +1,49 @@
+{
+  "job": "E4",
+  "defines": {
+    "DUT": "glassbox_rv32",
+    "EPOCH": 2,
+    "WIDTH": 3,
+    "CORE": "dut",
+    "COMPRESSED": 1
+  },
+  "inputs": {
+    "rtl/core/alu32.v": "286ed6e5e7f661dc41da11b68226d0b2fa535f4315500c083212d0adb48f3479",
+    "rtl/core/branch_unit.v": "9f45e3c33f366a18fbe96d9fc8b30fab63d4e783ba657b58fe0f40fa9d820954",
+    "rtl/core/control_unit.v": "132caf075374d3451be8ba8da0571f4767d17d5537fe810be6e66a2ad8df2008",
+    "rtl/core/data_memory.v": "e5c3328dbbfd918172d9e1140f78416cb9aef122f8f46e5a4f6a597b51d74154",
+    "rtl/core/datapath_mux.v": "33a6d6d74b2e4989a02a62b2f3dbfda97cb937ed22c11bc20329038f1c444bff",
+    "rtl/core/fault_controller.v": "0634bad276c2f0ae7ea75f0cb2900ead14a5ef6d8cae9d4dfa321187af4b5ae7",
+    "rtl/diagnostics/fault_recorder.v": "55c2634326ca5d7c516e7609eee31aef3d244ee82f71b555438267a876f53310",
+    "rtl/core/imm_gen.v": "9882dda08b6728a43c7d256b48b41fea4a3b584a16a53acdbf1e6bb314c8e04f",
+    "rtl/core/instruction_fields.v": "ed7dc453856519148f6d1cbc5bb1a25da524742947bdc7cc1b1db367aa1914a9",
+    "rtl/core/next_pc_logic.v": "8bbcb7d99cde675d20c668dfdc59840f003e4396b73f5a2cd11273ad796017b9",
+    "rtl/core/program_counter.v": "8db6eecd2d8f389fb394770c07a7bed57dcb56cb3b652e317c9d61c024d06e80",
+    "rtl/core/programmable_instruction_memory.v": "2419d5e63d4c3150ebb626abb485c6419c627fbe9928b2685ac0917c8d464eb8",
+    "rtl/core/regfile.v": "becaa49aa0e068dfeeb0e62a27c277850255c7b959a462230857808af0d86148",
+    "rtl/core/system_unit.v": "fec48cdd3078ba558e4d59caa3bf5aff8878913afc94bbc790273024c4fce778",
+    "rtl/diagnostics/temporal_localizer.v": "d9b34648d255024d06dc67824cbafe041f55c9bdee4fe40785ccf289248c3435",
+    "rtl/variants/rv32_programmable_cpu.v": "dbd86b601a48c042a56f8a82e26f1db57d9fcb0d5ad9ab54fdb008925fa8c12a",
+    "rtl/diagnostics/epoch_counter.v": "7b2111d43e838ad1db5cb824d3a86282e4d6b1e1f6af2c31a72e4d4f70333bdf",
+    "rtl/diagnostics/integrity_history.v": "41f8fa9dc9c7a79f0e6edabaeb739afbea1f5ba1d660af28ee8d368382fb1863",
+    "rtl/diagnostics/glassbox_engine.v": "9c89daf13bff2bd2c8df064604c26ee8cc9b8539ff555451e0fca2858633628f",
+    "rtl/variants/glassbox_rv32.v": "7e5347183a0a936df435cbaa896c383810cd9475795b355dc55af89ddc6ab673",
+    "rtl/variants/rv32_bcd_core.v": "6f272dc9608945bb26d37ef86f3eec16c31f3f4335dc439bce93e9b6d5b2b914",
+    "rtl/diagnostics/rv32_bcd_monitor.v": "7c0c9c7a0e46e4ec0f1b5240488fa0ee1aed901017559d8f47f6b6eabb2a993c",
+    "rtl/variants/rv32_b.v": "35d5cf475410c91a8b31c625ee03d140f89f4a8ac17c24f6a2e1272fc6a71b80",
+    "rtl/variants/rv32_c.v": "7c35d2143abe68c06871d16a39ee1d4a52bcc7828998faa45d5a9b729481b3ed",
+    "rtl/variants/rv32_d.v": "354527f1bd41f2141260586051d88bc2cefc27ea280018790d24464d9045b585",
+    "tb/campaign/fault_dataset.mem": "107d48a82d4b137dffad1fab68a519a2ae806ac543a716512254443a8dd3f93b",
+    "tb/campaign/campaign_tb.v": "6b283dc030b869e8d50af539daf62f5ba3cefbfcc73b1a4db312371d66c06516"
+  },
+  "outputs": {
+    "data.csv": "78ce14b3900ee3f21c37baa0413653d10fcc386da3c8f2260c286fed16acfd02",
+    "balanced.csv": "abc7adf0ed07aa8d2beab8d5851f7f36c76618b16b99258aed61e28e3b4b26c2"
+  },
+  "simulator": "Vivado XSim 2025.1",
+  "summary": [
+    "series=0 trials=7936 controls=7936 detected=7936 bounded=2728 contained=2728 errors=0",
+    "series=2 trials=7936 controls=7936 detected=7936 bounded=2728 contained=2728 errors=0",
+    "PASS matched campaign"
+  ]
+}

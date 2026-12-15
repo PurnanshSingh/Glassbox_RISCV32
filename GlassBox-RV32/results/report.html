@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlassBox RV32 | Fault injection and layout results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#182e3a;font:16px/1.55 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;background:white;padding:0 6% 3rem}header{margin:0 -7% 2.5rem;padding:42px 7%;background:#102e40;color:white}
+header small,h3{font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#087168}header small{color:#89ead4}
+h1,h2{line-height:1.16;letter-spacing:-.025em}h1{font-size:clamp(32px,5vw,48px);margin:16px 0}
+h2{font-size:27px;margin:0 0 16px}h3{margin:0 0 8px}section{margin-top:32px;padding-top:24px;border-top:1px solid #b8cbd2}
+header p{color:#d4e7eb;font-size:18px;margin:0}
+p{max-width:78ch}a{color:#00685d;text-underline-offset:3px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{padding:8px 9px;text-align:right;border-bottom:1px solid #e1e9eb}td:first-child,th:first-child{text-align:left}th{background:#eef4f5;color:#375564}tr.focus{background:#e5f7f2;font-weight:600}
+.scroll{overflow:auto;margin:14px 0}aside{padding:14px 18px;border-left:4px solid #0d8574;background:#ecf8f4;margin:18px 0}
+.fine{font-size:14px;color:#425b64}code{font-size:.9em;background:#edf2f5;padding:2px 5px}button{border:1px solid #527c80;padding:7px 12px;background:white;color:#234756;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#086f65;color:white}.bar{display:grid;grid-template-columns:60px 1fr 76px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.bar b{text-align:right}
+.track{background:#e9f0f2;height:15px}.track i{display:block;height:100%;background:#087e70}#chart{padding:10px 0}
+@media print{body{background:white;font-size:11pt}main{max-width:100%;padding:0}header{margin:0;padding:18px}section{break-inside:avoid}*{print-color-adjust:exact}button{display:none}td,th{padding:5px}#chart{display:none}}
+</style></head><body><main>
+<header><small>RV32 research &nbsp; / &nbsp; 15 December 2026 &nbsp; / &nbsp; Vivado XSim 2025.1</small>
+<h1>When can a processor trust its fault history?</h1>
+<p>GlassBox retained the same localization behavior as the unprotected epoch design under data faults. When a second fault damaged history, GlassBox flagged it and withheld the estimate in every tested case.</p></header>
+
+<h3>01 &nbsp; Matched register faults</h3>
+<h2>All five processors detected every injected data fault</h2>
+<p>Each design ran 7,936 single-bit injections and 7,936 matching fault-free controls. All 39,680 injected reads halted and blocked writeback. The controls raised no alarms. No silent corruption of the tested destination was observed.</p>
+<div class="scroll"><table>
+<tr><th>Architecture</th><th>Detected</th><th>Intervals</th><th>Available</th><th>Mean width¹</th><th>Matched width²</th></tr>
+<tr><td>A · Parity only</td><td>7,936</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>B · Last write</td><td>7,936</td><td>7,936</td><td>100%</td><td>21.375</td><td>16.222</td></tr>
+<tr><td>C · Last validated access</td><td>7,936</td><td>7,936</td><td>100%</td><td>10.875</td><td>5.933</td></tr>
+<tr><td>D · Unprotected epochs</td><td>7,936</td><td>5,580</td><td>70.3125%</td><td>9.222</td><td>9.222</td></tr>
+<tr class="focus"><td>E · GlassBox</td><td>7,936</td><td>5,580</td><td>70.3125%</td><td>9.222</td><td>9.222</td></tr></table></div>
+<p class="fine">¹ Cycles, over each design’s valid intervals. ² Cycles, using only the same 5,580 trials where D and E retained history. A has no localization output. Every valid interval in this experiment contained the injected fault.</p>
+<aside><strong>C was the most precise on comparable trials.</strong> D and E lost history in 2,356 longer-delay cases each. This explains why comparing only their available-window means with C’s full average can reverse the ranking.</aside>
+<p>We programmed a write of 10 at cycle 1, validated the register with an ADDI read at cycle 8–15, flipped one data bit in the following cycle and checked the next dependent ADDI. A clean run wrote 11. A protected run kept the destination at 10. The schedule covered x1–x31, all 32 bits and eight delays, with 992 trials per delay. A fault at cycle <em>i</em> lies in the reported interval if <em>t − width &lt; i ≤ t</em>.</p>
+<p>The mean detection delay was 9.875 cycles, determined by when the program reused the source. In a separate 992-trial immediate-read experiment per architecture, C returned 992 one-cycle windows, D and E returned 124 each, and B returned none. Every localization design returned a valid interval for every immediate read.</p>
+
+<section><h3>02 &nbsp; History integrity</h3><h2>Corruption can make a narrow window misleading</h2>
+<p>We tested 31 registers in three history states at six read phases per state. Each trial flipped one history bit immediately before the read. The combined cases also flipped register data bit 0 at cycle 2. We compared both designs over the same two bit indices, then checked E’s third bit separately.</p>
+<div class="scroll"><table>
+<tr><th>Matched condition</th><th>Trials</th><th>Metadata alarms</th><th>Intervals</th><th>Misleading</th><th>Withheld</th></tr>
+<tr><td>D · Metadata only</td><td>1,116</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>E · Metadata only</td><td>1,116</td><td>1,116</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>D · Data + metadata</td><td>1,116</td><td>0</td><td>744</td><td>558</td><td>372</td></tr>
+<tr class="focus"><td>E · Data + metadata</td><td>1,116</td><td>1,116</td><td>0</td><td>0</td><td>1,116</td></tr></table></div>
+<p>D returned 186 correct intervals and 558 intervals that excluded the injection, so 75% of its 744 reported intervals were misleading under this specific combined test. Both designs still detected the register data errors. GlassBox rejected every corrupted window and halted, which protects diagnostic integrity at a cost in availability.</p>
+<aside><strong>Example from register x1.</strong> Data changed at cycle 2. At cycle 11 a history bit flip changed D’s state from 01 to 11. D interpreted it as current and returned (8, 11], which excludes 2. E’s corresponding change from 011 to 001 produced a metadata alarm. See D trial 48 and E trial 63.</aside>
+<p class="fine">Across all three E history bits, 1,674 metadata-only and 1,674 combined cases raised 3,348 metadata alarms. No metadata alarms occurred in the 1,116 reference runs per design without a history flip. E accepts 000, 011 and 101. Every single-bit change to a valid code produces an invalid code. Multi-bit changes can reach another valid code and were outside this experiment.</p></section>
+
+<section><h3>03 &nbsp; Epoch sensitivity</h3><h2>Longer epochs keep evidence longer and widen the estimate</h2>
+<p>For each epoch length, D and E produced identical data-only results. The second sweep covered every validation phase equally for each delay. Choose an epoch length to see how often GlassBox returned an interval.</p>
+<div id="switch"><button data-l="4">4 cycles</button> <button data-l="8">8 cycles</button> <button data-l="16">16 cycles</button></div>
+<div id="chart" aria-live="polite"></div>
+<div class="scroll"><table>
+<tr><th>Epoch length</th><th>Bounded / 7,936</th><th>Available</th><th>Mean width</th></tr>
+<tr><td>4 cycles</td><td>2,728</td><td>34.375%</td><td>4.545 cycles</td></tr>
+<tr class="focus"><td>8 cycles</td><td>5,580</td><td>70.3125%</td><td>9.222 cycles</td></tr>
+<tr><td>16 cycles</td><td>6,882</td><td>86.71875%</td><td>15.063 cycles</td></tr>
+</table></div>
+<p class="fine">The original validation cycles 8–15 span only half of a 16-cycle epoch. That schedule yielded 85.9375% availability with mean width 18.982 cycles at length 16. The table uses cycles 16–31, balanced across all phases. These are RTL experiments. Only 8-cycle D and E were taken through physical implementation.</p></section>
+
+<section><h3>04 &nbsp; SKY130HD physical implementation</h3><h2>GlassBox used 4.78% less cell area than C</h2>
+<p>The selected E layout used 2.24% more cell area than A and 0.21% more than D. Compared with C, it used 6.30% less estimated power and gave up full localization availability. The final variants received different physical optimizations, so these differences include layout effects.</p>
+<div class="scroll"><table><tr><th>Layout</th><th>Cell mm²</th><th>Est. mW</th><th>Est. MHz</th><th>Setup ns</th><th>Hold ns</th></tr><tr><td>A · V1</td><td>0.859423</td><td>33.6268</td><td>32.5619</td><td>19.2893</td><td>0.4676</td></tr>
+<tr><td>B · V4</td><td>0.934168</td><td>37.0354</td><td>31.6568</td><td>18.4113</td><td>0.4386</td></tr>
+<tr><td>C · V3</td><td>0.922839</td><td>36.0969</td><td>30.7285</td><td>17.4570</td><td>0.4477</td></tr>
+<tr><td>D · V1</td><td>0.876863</td><td>33.9421</td><td>31.5098</td><td>18.2638</td><td>0.4511</td></tr>
+<tr class="focus"><td>E · V3</td><td>0.878684</td><td>33.8217</td><td>31.2949</td><td>18.0459</td><td>0.4417</td></tr></table></div>
+<p>All selected layouts had nonempty GDS files, positive reported slack at a 50 ns clock constraint, zero reported timing, slew, capacitance, fanout and antenna violations, and zero final KLayout DRC markers. All five logic equivalence logs reported identical circuits. The accelerated LVS logs reported matches for all five using the project’s customized netlist simplification. These checks do not establish foundry signoff.</p>
+<p class="fine">In the common base flow, E used 4.85% less cell area than C and 1.90% more than A. All five base layouts still had electrical violations. Power and maximum frequency are tool estimates. No workload-based power trace, repeated placement seeds, process-corner sweep or measured silicon results were used.</p></section>
+<section><h3>05 &nbsp; Reproducibility</h3><h2>Evidence and scope</h2>
+<p>Across the main, immediate, and epoch experiments the suite ran 124,000 injected cases with a matching 124,000 control executions. The 7,812 separate history runs include 2,232 reference cases. The expanded count includes repeated configurations and schedules. These deterministic results describe the tested fault model and do not predict field failure probabilities.</p>
+<p>The independent verifier checked the dataset order, every interval and recorded status, data protection, metadata changes, and the two original D/E exports. It found zero discrepancies. All five final flow source directories matched their corresponding simulation RTL files after normalizing line endings.</p>
+<p><a href="summary.csv">All campaign metrics</a> · <a href="same_trials.csv">Common trial subset</a> · <a href="by_delay.csv">Delay sweep</a> · <a href="metadata_summary.csv">History results</a> · <a href="physical.json">Physical checks</a></p>
+<p>Raw trials &nbsp; <a href="A/data.csv">A</a> · <a href="B/data.csv">B</a> · <a href="C/data.csv">C</a> · <a href="D/data.csv">D</a> · <a href="E/data.csv">E</a> &nbsp; / &nbsp; <a href="D/metadata.csv">D history</a> · <a href="E/metadata.csv">E history</a> · <a href="README.md">Methods and commands</a></p>
+</section></main>
+<script>
+const data=[[8,1,100],[8,2,100],[8,4,100],[8,7,100],[8,8,87.5],[8,9,75],[8,16,0],[8,32,0],[4,1,100],[4,2,100],[4,4,75],[4,7,0],[4,8,0],[4,9,0],[4,16,0],[4,32,0],[16,1,100],[16,2,100],[16,4,100],[16,7,100],[16,8,100],[16,9,100],[16,16,93.75],[16,32,0]];
+function show(n){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.l===n)));
+ document.getElementById('chart').innerHTML='<div class="fine">Delay in cycles · '+n+'-cycle epoch · 992 trials per bar</div>'+data.filter(x=>x[0]===n).map(([l,d,p])=>'<div class="bar"><span>'+d+'</span><div class="track"><i style="width:'+p+'%"></i></div><b>'+p+'%</b></div>').join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.l));
+show(8);
+</script></body></html>

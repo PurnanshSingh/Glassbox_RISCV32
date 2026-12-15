@@ -1,0 +1,16 @@
+{
+  "finish__design__instance__area__stdcell": 922839,
+  "finish__design__die__area": 2325340.0,
+  "finish__power__total": 0.0360969,
+  "finish__timing__fmax": 30728500.0,
+  "finish__timing__hold__ws": 0.447673,
+  "finish__timing__setup__ws": 17.457,
+  "finish__timing__drv__max_slew_limit": 0.0799406,
+  "finish__timing__drv__max_slew": 0,
+  "finish__timing__drv__max_cap_limit": 0.333927,
+  "finish__timing__drv__max_cap": 0,
+  "finish__timing__drv__max_fanout_limit": 0,
+  "finish__timing__drv__max_fanout": 0,
+  "finish__timing__drv__setup_violation_count": 0,
+  "finish__timing__drv__hold_violation_count": 0
+}

@@ -1,0 +1,13 @@
+design,group,with_data_flip,trials,metadata_alarm,data_alarm,blocked,valid,misleading,errors
+D,reference,0,558,0,0,0,0,0,0
+D,all_bits,0,1116,0,0,0,0,0,0
+D,common_bits,0,1116,0,0,0,0,0,0
+D,reference,1,558,0,558,558,372,0,0
+D,all_bits,1,1116,0,1116,1116,744,558,0
+D,common_bits,1,1116,0,1116,1116,744,558,0
+E,reference,0,558,0,0,0,0,0,0
+E,all_bits,0,1674,1674,0,1674,0,0,0
+E,common_bits,0,1116,1116,0,1116,0,0,0
+E,reference,1,558,0,558,558,372,0,0
+E,all_bits,1,1674,1674,1674,1674,0,0,0
+E,common_bits,1,1116,1116,1116,1116,0,0,0
